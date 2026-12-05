@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b35" />
+  <title>SkyCast — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-icon">☀</span> skycast</a>
+      <div class="unit-switch" aria-label="Temperature unit">
+        <button id="celsiusBtn" class="unit active" type="button">°C</button>
+        <button id="fahrenheitBtn" class="unit" type="button">°F</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">WEATHER DASHBOARD</p>
+      <h1>Find your <span>weather.</span></h1>
+      <p class="subheading">A little forecast goes a long way.</p>
+      <form id="searchForm" class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="cityInput" type="search" placeholder="Search a city, e.g. Bhubaneswar" autocomplete="off" aria-label="City name" />
+        <button type="submit">Search <span>→</span></button>
+      </form>
+      <button id="locationBtn" class="location-button" type="button">◎ Use my location</button>
+      <p id="message" class="message" role="status">Search for a city to see its weather.</p>
+    </section>
+
+    <section id="weatherContent" class="weather-content hidden" aria-live="polite">
+      <div class="main-card">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow">CURRENT WEATHER</p>
+            <h2 id="cityName">—</h2>
+            <p id="currentDate" class="muted">—</p>
+          </div>
+          <div id="weatherIcon" class="weather-icon">☀️</div>
+        </div>
+        <div class="temperature-row">
+          <div id="temperature" class="temperature">--°</div>
+          <div>
+            <p id="condition" class="condition">—</p>
+            <p class="feels">Feels like <strong id="feelsLike">--°</strong></p>
+          </div>
+        </div>
+        <div class="current-details">
+          <div><span>💧</span><small>Humidity</small><strong id="humidity">--%</strong></div>
+          <div><span>💨</span><small>Wind speed</small><strong id="wind">-- km/h</strong></div>
+          <div><span>🌡️</span><small>Pressure</small><strong id="pressure">-- hPa</strong></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">NEXT HOURS</p><h3>Hourly forecast</h3></div>
+      </div>
+      <div id="hourlyForecast" class="hourly-grid"></div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">PLAN AHEAD</p><h3>7-day forecast</h3></div>
+      </div>
+      <div id="dailyForecast" class="daily-card"></div>
+    </section>
+
+    <footer>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>. No API key required.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
